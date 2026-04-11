@@ -18,3 +18,9 @@ alwaysApply: true
 ## 安全与数据规范
 - 处理用户和内容数据时优先保证权限边界与数据安全。
 - 封装统一的数据访问层，避免页面直接散落式调用后端接口。
+
+## 接口错误与控制台日志（强约束）
+- 凡通过 `wx.request`、`wx.Bmob`、封装数据层等发起**业务接口/SDK 调用**，在失败路径（`catch`、Promise `reject` 或封装层统一错误处理）**必须**将便于排查的信息输出到控制台：`console.error` 或使用项目内 `utils/log-api-error.js` 的 `logApiError(context, err, extra?)`。
+- 日志须包含**可定位的上下文**（如 `bmobSms.requestSmsCode`、表名/操作名），以及**原始错误对象**（如 SDK 返回体、HTTP 状态），便于在微信开发者工具 Console 中检索 `[API]`。
+- 对用户仍以 `wx.showToast` / `modal` 等展示**简短、脱敏**提示；控制台日志**禁止**输出密钥、Master Key、`sessionToken`、用户完整验证码等敏感信息。
+- 新增其它 Bmob/后端封装时与本规则保持一致，避免仅 Toast 无日志导致线上难以复现。

@@ -25,3 +25,6 @@ alwaysApply: true
 - 优先使用箭头函数、解构、Promise、模板字符串。
 - 避免难以理解的复杂语法，优先可读性与可维护性。
 - 优先采用声明式和数据驱动思路组织界面与交互。
+
+## 接口错误日志
+- 与 Bmob/后端交互的失败路径须在控制台留痕，具体约定见 `.cursor/rules/miniapp-bmob-and-auth.mdc`（`logApiError` / `console.error('[API]', …)`）。
