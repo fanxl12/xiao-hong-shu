@@ -1,0 +1,20 @@
+---
+description: Bmob 使用与登录校验规范
+alwaysApply: true
+---
+
+# Miniapp Bmob And Auth
+
+## 登录判断
+- 涉及用户能力前先判断登录状态，未登录则引导/跳转登录页。
+- 使用 `let current = Bmob.User.current()` 并检查 `current.objectId` 判定登录。
+- 可通过 `wx.getStorageSync('openid')` 获取本地标识信息。
+
+## Bmob 约定
+- 项目内使用 `wx.Bmob`，不要混用为普通 `Bmob` 对象（初始化场景除外）。
+- `app.js` 中执行一次 `Bmob.initialize("Application ID", "REST API Key")`，其他地方不重复初始化。
+- 查询条件写法遵循三参数：`query.equalTo(field, operator, value)`。
+
+## 安全与数据规范
+- 处理用户和内容数据时优先保证权限边界与数据安全。
+- 封装统一的数据访问层，避免页面直接散落式调用后端接口。

@@ -1,8 +1,8 @@
----
-description: Bmob 数据层操作参考（Query 增删改查、equalTo 条件、分页排序统计、Pointer 一对多与 include、云函数 modules.oData、WebSocket 订阅、批量与云函数调用）；在编写或排查小程序端/工具层与后端云数据访问相关逻辑时使用。
-globs: "**/*.js"
-alwaysApply: false
----
+﻿# Bmob 数据库操作说明
+
+本页内容由原 `.cursor/rules/database-operations.mdc` 正文迁移至 `docs/`，便于统一查阅与版本管理。
+
+> **项目约定**：小程序端请使用 `wx.Bmob`；示例代码中的 `Bmob` 在页面与工具模块中应写为 `wx.Bmob`（`app.js` 中初始化除外）。`Bmob.initialize` 仅在 `app.js` 执行一次。
 
 ### 1. 数据表查询操作
 
